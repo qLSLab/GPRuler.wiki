@@ -1,4 +1,4 @@
-* Install Python
+* Install Python (from release version 3.0 on)
 
 * Install external libraries through the following commands:
   * for conda users: conda create --name myenv --file GPRuler_requirements.txt
