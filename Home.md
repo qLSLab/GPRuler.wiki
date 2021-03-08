@@ -1,5 +1,16 @@
 Welcome to the GPRuler wiki!
 
+This is an intro sentence to my Wiki page.
+
+[[_TOC_]]
+
+## My first heading
+
+First section content.
+
+## My second heading
+
+Second section content.
 
 
 When GPRuler is executed, the user is given the option to choose between two alternative inputs:
