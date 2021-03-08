@@ -140,19 +140,20 @@ When an existing metabolic model is chosen:
 `python pipeline/GPRULER.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * model: a string to get the input files and name the output files
-  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one. Choosing option 2, the user will directly enter the KEGG code fof the target organism.
-  * regexOrgSpecific: define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
+  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
+  * regexOrgSpecific: the user is asked to define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
 * Output saved in the outputs directory:
   * model + \'\_GenesData.csv\': this file includes for each gene the corresponding information retrieved from Uniprot, Complex Portal, STRING and KEGG database about the established interactions with other proteins.
   * model + \'\_GenesRelationships.csv\': this file includes for each gene the list of the AND (AND column) and OR (OR column) established interactions
   * model + \'\_gprRules.csv\': for each reaction, this file includes the reaction name (Rxn column), the corresponding list of catalysing genes (Genes column), and the reconstructed GPR rule (GPR rule column).
 
 ## Execution of the pipeline from the organism name
-When the organism name is inserted:
+When the organism name is inserted:  
 **Step 1. *fromOrganismName2ReactionsList***: generate the list of metabolic reactions of the target organism
+ * Usage: `python pipeline/fromOrganismName2ReactionsList.py`
 * Input:
-  * model = input('Which is the model name? ')
-  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one. Choosing option 2, the user will directly enter the KEGG code fof the target organism.
+  * model. The user is asked to type a string to name the output files;
+  * organismChoice: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
 * Output saved in the outputs directory:
   * model + \'\_GeneId2Rxns.csv\': for each metabolic gene (GeneId column) the corresponding list of catalysed reaction is reported (Rxns column);
   * model + \'\_RxnId2Equation.csv\': for each retrieved metabolic reaction (RxnId column) the corresponding equation is reported expressing the involved compounds through their KEGG identifier (Equation column) or their complete name (Definition column);
@@ -161,6 +162,7 @@ When the organism name is inserted:
 
 
 **Step 2. *fromReactions2Genes_fromOrgName***:  identification of the genes list associated to each model reaction according to the macrodatabase annotation.
+ * Usage: `python pipeline/fromReactions2Genes_fromOrgName.py`
 * Input:
   * dfRxns2GenesFile: the fourth output from Step 1
   * dfRxnId2Equation: the second output from Step 1
@@ -172,6 +174,7 @@ When the organism name is inserted:
   * modelName + \'\_Kegg2UniprotGenes.csv\': for each KEGG identifier (keggId column) of the retrieved list of metabolic genes the corresponding Uniprot (uniprotId column).
 
 **Step 3. *genesLocationFilter_fromOrgName***: retrieve all the information about the genes location from Uniprot and Gene Ontology databases.
+ * Usage: `python pipeline/genesLocationFilter_fromOrgName.py`
 * Input:
   * dfGenesLoc: a string to name the output file
   * dfrxns2Genes: the first output of Step 2
@@ -181,6 +184,7 @@ When the organism name is inserted:
   * dfGenesLoc + \'.csv\': a file storing for each gene (Gene column) the list of corresponding annotated compartments (lCompartments column)
 
 **Step 4. *fromReactions2Genes_wFilteredData_fromOrgName***: filter the list of genes retrieved for each reaction in accordance with its compartment information.
+ * Usage: `python pipeline/fromReactions2Genes_wFilteredData_fromOrgName.py`
 * Input:
   * dfGenes2Comp: the output of Step 3
   * dfrxns2Genes: the first output of Step 2
@@ -190,10 +194,11 @@ When the organism name is inserted:
   * modelName + \'\_Rxns2Genes.csv\': for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes filtered according to the annotated localization is reported (Genes column).
 
 **Step 5. *GPRULER***: reconstruct the GPR rules
+ * Usage: `python pipeline/GPRULER.py ownData`
 * Input:
   * model: a string to get the input files and name the output files
-  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one. Choosing option 2, the user will directly enter the KEGG code fof the target organism.
-  * regexOrgSpecific: define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
+  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
+  * regexOrgSpecific: the user is asked to define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
 * Output saved in the outputs directory:
   * model + \'\_GenesData.csv\': this file includes for each gene the corresponding information retrieved from Uniprot, Complex Portal, STRING and KEGG database about the established interactions with other proteins.
   * model + \'\_GenesRelationships.csv\': this file includes for each gene the list of the AND (AND column) and OR (OR column) established interactions
