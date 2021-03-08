@@ -138,7 +138,7 @@ When an existing metabolic model is chosen:
 
 **Step 11. *GPRULER***: reconstruct the GPR rules
  * Usage:
-`python pipeline/prepareGPRulerInput.py testModel` where the `testModel` parameter is chosen among Recon 3D model (recon), Yeast 7 model(y7), Yeast 8 model (y8), HMRcore model (hmr), or an existing SBML model added from the user (ownData).
+`python pipeline/GPRULER.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * model: a string to get the input files and name the output files
   * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one. Choosing option 2, the user will directly enter the KEGG code fof the target organism.
