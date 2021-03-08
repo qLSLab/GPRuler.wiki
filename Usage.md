@@ -8,6 +8,8 @@ The sequential execution steps of the proposed pipeline are detailed in the foll
 ## Execution of the pipeline from an existing metabolic model
 When an existing metabolic model is chosen:  
 **Step 1. *metaboliteIdentification***: identification of the metabolites involved in the model reactions.
+ * Usage:
+`python pipeline/metaboliteIdentification.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
  * Inputs:
    * modelXml: the SBML model, which needs to be saved into the rawData directory
    * dfmetsInfo: a string to name the output files
@@ -17,6 +19,8 @@ When an existing metabolic model is chosen:
    * dfmetsInfo + \'\_wInferredIds\_.csv\': a file storing in each row the name of the metabolite (Name column) and a list of the inferred identifiers(Identifiers column).
 
 **Step 2. *metabolitesIdentification_FuzzyWuzzy***: identification of the metabolites involved in the model reactions through the FuzzyWuzzy package.
+ * Usage:
+`python pipeline/metabolitesIdentification_FuzzyWuzzy.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Inputs:
    * modelXml: the SBML model, which needs to be saved into the rawData directory
    * outputFileName: a string to name the output files
@@ -28,6 +32,8 @@ When an existing metabolic model is chosen:
    * outputFileName + \'\_mappingChebi\_allResults.tsv\': the output of the FuzzyWuzzy package execution on ChEBI database reporting for each metabolite the first ten tuple returned from the exploited package where the first element is the proposed found match and the second one is the associated score.
 
 **Step 3. *metabolitesIdentification_FuzzyWuzzy_part2***: refinement of the outcomes of Step 2.
+ * Usage:
+`python pipeline/metabolitesIdentification_FuzzyWuzzy_part2.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Inputs:
     * the 4 output files from the Step 2
     * outputFileName: a string to name the output files
@@ -46,6 +52,8 @@ When an existing metabolic model is chosen:
     * outputFileName + \'\_mappingChebi\_empty.tsv\': the output of the FuzzyWuzzy package execution on ChEBI database reporting for each metabolite name the list of retrieved matches with score below 91, thus associated to an empty list.
 
 **Step 4. *metabolitesIdentification_joiningData***: join the results obtained from both the Steps 1 and 2.
+ * Usage:
+`python pipeline/metabolitesIdentification_FuzzyWuzzy_part2.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
     * dfmetsInfo + \'\_wInferredIds\_\' + timeStamp + \'.csv\': the second output of Step 1
     * the outputs of Step 3
@@ -54,6 +62,7 @@ When an existing metabolic model is chosen:
     * outputFileName + \'\_mappingFuzzyAndClassic\_.tsv\': a file storing in each row the name of the metabolite (Name column), a list of the inferred identifiers from the Step 1 (Identifiers_classic), a list of the inferred identifiers from the Step 2 (Identifiers_fuzzy), the joining of the two columns Identifiers_classic and Identifiers_fuzzy (Identifiers column).
 
 **Step 5. *reactionsIdentification***: identification of the reactions metabolites involved in the model.
+ * Usage: `python pipeline/reactionsIdentification.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
     * modelXml: the SBML model, which needs to be saved into the rawData directory
     * dfmetsInfo: the first output of Step 1
@@ -66,6 +75,8 @@ When an existing metabolic model is chosen:
     * dfrxnsInfo + \'\_enriched.csv\': the second output file enriched with the inferred reactions identifiers
 
 **Step 6. *reactionsIdentification_TCDB***: identification of the reactions metabolites involved in the model by querying the TCDB database.
+ * Usage:
+`python pipeline/reactionsIdentification_TCDB.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * modelXml: the SBML model, which needs to be saved into the rawData directory
   * dfmetsInfo: the first output of Step 1
@@ -75,6 +86,8 @@ When an existing metabolic model is chosen:
   * dfrxnsInfo + \'\_enriched\_tcdb.csv\': the second output of Step 5 is enriched with a dictionary for each reaction (Identifiers_fromTCDB column) including the associated TC numbers and the corresponding Uniprot identifiers
 
 **Step 7. *fromReactions2Genes***: identification of the genes list associated to each model reaction.
+ * Usage:
+`python pipeline/fromReactions2Genes.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * modelXml: the SBML model, which needs to be saved into the rawData directory
   * rxns: the last output of Step 5
@@ -88,6 +101,8 @@ When an existing metabolic model is chosen:
 
 
 **Step 8. *genesLocationFilter***: apply a filter on the identified list of genes of each reaction to be in line with the compartment associated to the reaction.
+ * Usage:
+`python pipeline/genesLocationFilter.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * dfGenesLoc: a string to name the output file
   * dfrxns2Genes: the output of Step 7
@@ -98,6 +113,8 @@ When an existing metabolic model is chosen:
 
 
 **Step 9. *fromReactions2Genes_wFilteredData***: filter the list of genes retrieved for each reaction in accordance with its compartment into the model.
+ * Usage:
+`python pipeline/fromReactions2Genes_wFilteredData.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * modelXml: the SBML model, which needs to be saved into the rawData directory
   * dfGenes2Comp: the output of Step 8
@@ -108,6 +125,8 @@ When an existing metabolic model is chosen:
   * outputFileName + \'.csv\':  a file storing for each reaction (Rxn column) the corresponding list of catalysing genes filtered according to the compartment associated to the reaction (lGenes_filtered column).
 
 **Step 10. *prepareGPRulerInput***: prepare the two input file of Step 11
+ * Usage:
+`python pipeline/prepareGPRulerInput.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * rxnswGenesFileName: the output of Step 9
   * outputFileName: a string to name the output file
@@ -118,6 +137,8 @@ When an existing metabolic model is chosen:
 
 
 **Step 11. *GPRULER***: reconstruct the GPR rules
+ * Usage:
+`python pipeline/prepareGPRulerInput.py testModel` where the `testModel` parameter is chosen among Recon 3D model (recon), Yeast 7 model(y7), Yeast 8 model (y8), HMRcore model (hmr), or an existing SBML model added from the user (ownData).
 * Input:
   * model: a string to get the input files and name the output files
   * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one. Choosing option 2, the user will directly enter the KEGG code fof the target organism.
