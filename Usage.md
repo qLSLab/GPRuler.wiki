@@ -53,7 +53,7 @@ When an existing metabolic model is chosen:
 
 **Step 4. *metabolitesIdentification_joiningData***: join the results obtained from both the Steps 1 and 2.
  * Usage:
-`python pipeline/metabolitesIdentification_FuzzyWuzzy_part2.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
+`python pipeline/metabolitesIdentification_joiningData.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
     * dfmetsInfo + \'\_wInferredIds\_\' + timeStamp + \'.csv\': the second output of Step 1
     * the outputs of Step 3
@@ -101,8 +101,7 @@ When an existing metabolic model is chosen:
 
 
 **Step 8. *genesLocationFilter***: apply a filter on the identified list of genes of each reaction to be in line with the compartment associated to the reaction.
- * Usage:
-`python pipeline/genesLocationFilter.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
+ * Usage: `python pipeline/genesLocationFilter.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Input:
   * dfGenesLoc: a string to name the output file
   * dfrxns2Genes: the output of Step 7
