@@ -1,5 +1,8 @@
 Welcome to the GPRuler wiki!
 
+[[_TOC_]]
+## Installation
+
 When GPRuler is executed, the user is given the option to choose between two alternative inputs:
 * the name of the target organism
 * an existing metabolic model
