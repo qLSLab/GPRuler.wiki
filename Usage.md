@@ -56,7 +56,7 @@ When an existing metabolic model is chosen:
 `python pipeline/metabolitesIdentification_joiningData.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
     * dfmetsInfo + \'\_wInferredIds.csv\': the second output of Step 1
-    * the outputs of Step 3
+    * the outputs of Step 3 manually curating the identifiers returned with a score between 91 and 99
     * outputFileName: a string to name the output files
   * Output saved in the outputs directory:
     * outputFileName + \'\_mappingFuzzyAndClassic.tsv\': a file storing in each row the name of the metabolite (Name column), a list of the inferred identifiers from the Step 1 (Identifiers_classic), a list of the inferred identifiers from the Step 2 (Identifiers_fuzzy), the joining of the two columns Identifiers_classic and Identifiers_fuzzy (Identifiers column).
