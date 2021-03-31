@@ -16,7 +16,7 @@ When an existing metabolic model is chosen:
    * includeCompartment: a boolean variable to indicate if metabolites name also includes the compartment information between square brackets.
  * Outputs saved in the outputs directory:
    * dfmetsInfo + \'.csv\': a file including all the information stored in the model for each metabolite. In particular: Id column includes the identifier associated to each metabolite, Name column includes the name associated to each metabolite, KeggId column includes the KEGG identifier associated to each metabolite, ChebiId  column includes the ChEBI identifier associated to each metabolite, PubchemId column includes the PubChem identifier associated to each metabolite, boundaryCondition column includes a boolean value indicating if the metabolite is in the boundary compartment, chemicalFormula column includes the chemical formula associated to each metabolite, Inchi column includes the InChi associated to each metabolite.
-   * dfmetsInfo + \'\_wInferredIds\_.csv\': a file storing in each row the name of the metabolite (Name column) and a list of the inferred identifiers(Identifiers column).
+   * dfmetsInfo + \'\_wInferredIds.csv\': a file storing in each row the name of the metabolite (Name column) and a list of the inferred identifiers(Identifiers column).
 
 **Step 2. *metabolitesIdentification_FuzzyWuzzy***: identification of the metabolites involved in the model reactions through the FuzzyWuzzy package.
  * Usage:
@@ -55,7 +55,7 @@ When an existing metabolic model is chosen:
  * Usage:
 `python pipeline/metabolitesIdentification_joiningData.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
-    * dfmetsInfo + \'\_wInferredIds\_\' + timeStamp + \'.csv\': the second output of Step 1
+    * dfmetsInfo + \'\_wInferredIds.csv\': the second output of Step 1
     * the outputs of Step 3
     * outputFileName: a string to name the output files
   * Output saved in the outputs directory:
