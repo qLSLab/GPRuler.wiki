@@ -59,7 +59,7 @@ When an existing metabolic model is chosen:
     * the outputs of Step 3
     * outputFileName: a string to name the output files
   * Output saved in the outputs directory:
-    * outputFileName + \'\_mappingFuzzyAndClassic\_.tsv\': a file storing in each row the name of the metabolite (Name column), a list of the inferred identifiers from the Step 1 (Identifiers_classic), a list of the inferred identifiers from the Step 2 (Identifiers_fuzzy), the joining of the two columns Identifiers_classic and Identifiers_fuzzy (Identifiers column).
+    * outputFileName + \'\_mappingFuzzyAndClassic.tsv\': a file storing in each row the name of the metabolite (Name column), a list of the inferred identifiers from the Step 1 (Identifiers_classic), a list of the inferred identifiers from the Step 2 (Identifiers_fuzzy), the joining of the two columns Identifiers_classic and Identifiers_fuzzy (Identifiers column).
 
 **Step 5. *reactionsIdentification***: identification of the reactions metabolites involved in the model.
  * Usage: `python pipeline/reactionsIdentification.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
