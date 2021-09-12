@@ -152,54 +152,54 @@ When the organism name is inserted:
 **Step 1. *fromOrganismName2ReactionsList***: generate the list of metabolic reactions of the target organism
  * Usage: `python pipeline/fromOrganismName2ReactionsList.py`
 * Input:
-  * model. The user is asked to type a string to name the output files;
-  * organismChoice: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
+  1. model. The user is asked to type a string to name the output files;
+  2. organismChoice: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
 * Output saved in the outputs directory:
-  * model + \'\_GeneId2Rxns.csv\': for each metabolic gene (GeneId column) the corresponding list of catalysed reaction is reported (Rxns column);
-  * model + \'\_RxnId2Equation.csv\': for each retrieved metabolic reaction (RxnId column) the corresponding equation is reported expressing the involved compounds through their KEGG identifier (Equation column) or their complete name (Definition column);
-  * model + \'\_RxnId2ECs.csv\': for each retrieved reaction (RxnId column), the corresponding list of EC numbers is reported (EC number) column;
-  * model + \'\_Rxns2Genes.csv\': for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes is reported (Genes column);
+  1. model + \'\_GeneId2Rxns.csv\': for each metabolic gene (GeneId column) the corresponding list of catalysed reaction is reported (Rxns column);
+  2. model + \'\_RxnId2Equation.csv\': for each retrieved metabolic reaction (RxnId column) the corresponding equation is reported expressing the involved compounds through their KEGG identifier (Equation column) or their complete name (Definition column);
+  3. model + \'\_RxnId2ECs.csv\': for each retrieved reaction (RxnId column), the corresponding list of EC numbers is reported (EC number) column;
+  4. model + \'\_Rxns2Genes.csv\': for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes is reported (Genes column);
 
 
 **Step 2. *fromReactions2Genes_fromOrgName***:  identification of the genes list associated to each model reaction according to the macrodatabase annotation.
  * Usage: `python pipeline/fromReactions2Genes_fromOrgName.py`
 * Input:
-  * dfRxns2GenesFile: the fourth output from Step 1
-  * dfRxnId2Equation: the second output from Step 1
-  * orgCode: the KEGG organism code of the target organism
-  * taxId: a list of the NCBI Taxonomy ID of the target organism
-  * modelName: a string to name the output file
+  1. dfRxns2GenesFile: the fourth output from Step 1
+  2. dfRxnId2Equation: the second output from Step 1
+  3. orgCode: the KEGG organism code of the target organism
+  4. taxId: a list of the NCBI Taxonomy ID of the target organism
+  5. modelName: a string to name the output file
 * Output saved in the outputs directory:
-  * modelName + \'\_Rxns2Genes.csv\':  for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes is reported (Genes_fromKEGG column), and the list of catalysing genes annotated in the macrodatabase is reported (Genes_fromMacroDb column), and the sum of Genes_fromKEGG and Genes_fromMacroDb columns (Genes column).
-  * modelName + \'\_Kegg2UniprotGenes.csv\': for each KEGG identifier (keggId column) of the retrieved list of metabolic genes the corresponding Uniprot (uniprotId column).
+  1. modelName + \'\_Rxns2Genes.csv\':  for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes is reported (Genes_fromKEGG column), and the list of catalysing genes annotated in the macrodatabase is reported (Genes_fromMacroDb column), and the sum of Genes_fromKEGG and Genes_fromMacroDb columns (Genes column).
+  2. modelName + \'\_Kegg2UniprotGenes.csv\': for each KEGG identifier (keggId column) of the retrieved list of metabolic genes the corresponding Uniprot (uniprotId column).
 
 **Step 3. *genesLocationFilter_fromOrgName***: retrieve all the information about the genes location from Uniprot and Gene Ontology databases.
  * Usage: `python pipeline/genesLocationFilter_fromOrgName.py`
 * Input:
-  * dfGenesLoc: a string to name the output file
-  * dfrxns2Genes: the first output of Step 2
-  * orgCode: the KEGG organism code of the target organism
-  * lCompartmentsOrganization: according to the compartmentalization of the target organism, this dictionary includes as keys the cell compartment of the organism and as values a list of compartments all pointing to the corresponding key. For example: mitochondrion is associated to the following list: ['mitochondrion', 'mitochondrial matrix', 'mitochondrial membrane','mitochondrion inner membrane', 'mitochondrion inner membrane', 'mitochondrial inner membrane', 'mitochondrial intermembrane space', 'mitochondrial outer membrane']. The list includes both alternative names with which the compartment is annotated in Uniprot and Gene Ontology database.
+  1. dfGenesLoc: a string to name the output file
+  2. dfrxns2Genes: the first output of Step 2
+  3. orgCode: the KEGG organism code of the target organism
+  4. lCompartmentsOrganization: according to the compartmentalization of the target organism, this dictionary includes as keys the cell compartment of the organism and as values a list of compartments all pointing to the corresponding key. For example: mitochondrion is associated to the following list: ['mitochondrion', 'mitochondrial matrix', 'mitochondrial membrane','mitochondrion inner membrane', 'mitochondrion inner membrane', 'mitochondrial inner membrane', 'mitochondrial intermembrane space', 'mitochondrial outer membrane']. The list includes both alternative names with which the compartment is annotated in Uniprot and Gene Ontology database.
 * Output saved in the outputs directory:
-  * dfGenesLoc + \'.csv\': a file storing for each gene (Gene column) the list of corresponding annotated compartments (lCompartments column)
+  1. dfGenesLoc + \'.csv\': a file storing for each gene (Gene column) the list of corresponding annotated compartments (lCompartments column)
 
 **Step 4. *fromReactions2Genes_wFilteredData_fromOrgName***: filter the list of genes retrieved for each reaction in accordance with its compartment information.
  * Usage: `python pipeline/fromReactions2Genes_wFilteredData_fromOrgName.py`
 * Input:
-  * dfGenes2Comp: the output of Step 3
-  * dfrxns2Genes: the first output of Step 2
-  * modelName: a string to name the output file
-  * lCompartmentsOrganization: according to the compartmentalization of the model, this dictionary includes as keys the cell compartment of the model and as values a list of compartments all pointing to the corresponding key. For example: mitochondrion is associated to the following list: ['mitochondrion', 'mitochondrial matrix', 'mitochondrial membrane','mitochondrion inner membrane', 'mitochondrion inner membrane', 'mitochondrial inner membrane', 'mitochondrial intermembrane space', 'mitochondrial outer membrane']. The list includes both alternative names with which the compartment is annotated in Uniprot and Gene Ontology database. Moreover, depending on the compartments included in the model if internal compartment to the target one are not included in the model as separate compartments, it is necessary to include them within the list to avoid that the gene is excluded from the filter, despite included in this cellular localization.
+  1. dfGenes2Comp: the output of Step 3
+  2. dfrxns2Genes: the first output of Step 2
+  3. modelName: a string to name the output file
+  4. lCompartmentsOrganization: according to the compartmentalization of the model, this dictionary includes as keys the cell compartment of the model and as values a list of compartments all pointing to the corresponding key. For example: mitochondrion is associated to the following list: ['mitochondrion', 'mitochondrial matrix', 'mitochondrial membrane','mitochondrion inner membrane', 'mitochondrion inner membrane', 'mitochondrial inner membrane', 'mitochondrial intermembrane space', 'mitochondrial outer membrane']. The list includes both alternative names with which the compartment is annotated in Uniprot and Gene Ontology database. Moreover, depending on the compartments included in the model if internal compartment to the target one are not included in the model as separate compartments, it is necessary to include them within the list to avoid that the gene is excluded from the filter, despite included in this cellular localization.
 * Output saved in the outputs directory:
-  * modelName + \'\_Rxns2Genes.csv\': for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes filtered according to the annotated localization is reported (Genes column).
+  1. modelName + \'\_Rxns2Genes.csv\': for each retrieved reaction (RxnId column), the list of corresponding metabolic catalysing genes filtered according to the annotated localization is reported (Genes column).
 
 **Step 5. *GPRULER***: reconstruct the GPR rules
  * Usage: `python pipeline/GPRULER.py ownData`
 * Input:
-  * model: a string to get the input files and name the output files
-  * organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
-  * regexOrgSpecific: the user is asked to define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
+  1. model: a string to get the input files and name the output files
+  2. organismCode: the KEGG organism code of the target organism. The user has two options: insert the organism name (option 1) or insert the KEGG organism code (option 2). Choosing option 1, the user is asked to enter the organism name. The most putative KEGG organism codes will be proposed among which the user will choose the most correct one, which will be saved as the organismCode variable. Choosing option 2, the user will directly enter the KEGG code of the target organism, which will be saved as the organismCode variable.
+  3. regexOrgSpecific: the user is asked to define the regular expression to extract the KEGG genes of the target organism. The user has two options: insert the correct regular expression (option 1) or infer this expression from the KEGG genes list (option 2)
 * Output saved in the outputs directory:
-  * model + \'\_GenesData.csv\': this file includes for each gene the corresponding information retrieved from Uniprot, Complex Portal, STRING and KEGG database about the established interactions with other proteins.
-  * model + \'\_GenesRelationships.csv\': this file includes for each gene the list of the AND (AND column) and OR (OR column) established interactions
-  * model + \'\_gprRules.csv\': for each reaction, this file includes the reaction name (Rxn column), the corresponding list of catalysing genes (Genes column), and the reconstructed GPR rule (GPR rule column).
+  1. model + \'\_GenesData.csv\': this file includes for each gene the corresponding information retrieved from Uniprot, Complex Portal, STRING and KEGG database about the established interactions with other proteins.
+  2. model + \'\_GenesRelationships.csv\': this file includes for each gene the list of the AND (AND column) and OR (OR column) established interactions
+  3. model + \'\_gprRules.csv\': for each reaction, this file includes the reaction name (Rxn column), the corresponding list of catalysing genes (Genes column), and the reconstructed GPR rule (GPR rule column).
