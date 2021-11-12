@@ -13,7 +13,7 @@ When an existing metabolic model is chosen:
  * Inputs:
    1. modelXmlFile: the SBML model file name. The input SBML model have to be saved into the rawData directory;
    2. prefix_modelName: a prefix string to name the output files;
-   3. includeCompartment: a boolean variable to indicate if metabolites name also includes the compartment information between square brackets.
+   3. includeCompartment: a boolean variable to indicate if metabolites name within the model also includes the compartment information between square brackets.
  * Outputs saved in the outputs directory:
    1. dfmetsInfo + \'.csv\': a file including all the information stored in the model for each metabolite. In particular: Id column includes the identifier associated to each metabolite, Name column includes the name associated to each metabolite, KeggId column includes the KEGG identifier associated to each metabolite, ChebiId  column includes the ChEBI identifier associated to each metabolite, PubchemId column includes the PubChem identifier associated to each metabolite, boundaryCondition column includes a boolean value indicating if the metabolite is in the boundary compartment, chemicalFormula column includes the chemical formula associated to each metabolite, Inchi column includes the InChi associated to each metabolite.
    2. dfmetsInfo + \'\_wInferredIds.csv\': a file storing in each row the name of the metabolite (Name column) and a list of the inferred identifiers(Identifiers column).
