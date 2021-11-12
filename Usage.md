@@ -22,9 +22,7 @@ When an existing metabolic model is chosen:
  * Usage:
 `python pipeline/metabolitesIdentification_FuzzyWuzzy.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
 * Inputs:
-   1. modelXml: the SBML model, which needs to be saved into the rawData directory
-   2. outputFileName: a string to name the output files
-   3. dfmetsInfo: the first output of Step 1
+   1. prefix_modelName: a prefix string to name the output files.
  * Outputs saved in the outputs directory:
    1. outputFileName + \'\_mappingMetaCyc\_allResults.tsv\': the output of the FuzzyWuzzy package execution on MetaCyc database reporting for each metabolite the first ten tuple returned from the exploited package where the first element is the proposed found match and the second one is the associated score.
    2. outputFileName + \'\_mappingKeggC\_allResults.tsv\': the output of the FuzzyWuzzy package execution on KEGG COMPOUND database reporting for each metabolite the first ten tuple returned from the exploited package where the first element is the proposed found match and the second one is the associated score.
@@ -35,8 +33,7 @@ When an existing metabolic model is chosen:
  * Usage:
 `python pipeline/metabolitesIdentification_FuzzyWuzzy_part2.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Inputs:
-    1. the 4 output files from the Step 2
-    2. outputFileName: a string to name the output files
+    1. prefix_modelName: a prefix string to name the output files.
   * Outputs saved in the outputs directory:
     1. outputFileName + \'\_mappingMetaCyc\_100.tsv\': the output of the FuzzyWuzzy package execution on MetaCyc database reporting for each metabolite name the list of retrieved matches with 100 score.
     2. outputFileName + \'\_mappingMetaCyc_91_99.tsv\': the output of the FuzzyWuzzy package execution on MetaCyc database reporting for each metabolite name the list of retrieved matches with score between 91 and 99 needing of a manual curation.
@@ -55,9 +52,7 @@ When an existing metabolic model is chosen:
  * Usage:
 `python pipeline/metabolitesIdentification_joiningData.py testModel` where the `testModel` parameter is chosen among: *recon* if the pipeline starts from Recon 3D model, *y7* if the pipeline starts from Yeast 7 model, *y8* if the pipeline starts from Yeast 8 model, *hmr* if the pipeline starts from HMRcore model, or *ownData* if the pipeline starts from an existing SBML model added by the user.
   * Input:
-    1. dfmetsInfo + \'\_wInferredIds.csv\': the second output of Step 1
-    2. the outputs of Step 3 manually curating the identifiers returned with a score between 91 and 99
-    3. outputFileName: a string to name the output files
+    1. prefix_modelName: a prefix string to name the output files.
   * Output saved in the outputs directory:
     1. outputFileName + \'\_mappingFuzzyAndClassic.tsv\': a file storing in each row the name of the metabolite (Name column), a list of the inferred identifiers from the Step 1 (Identifiers_classic), a list of the inferred identifiers from the Step 2 (Identifiers_fuzzy), the joining of the two columns Identifiers_classic and Identifiers_fuzzy (Identifiers column).
 
